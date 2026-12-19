@@ -44,7 +44,7 @@
       {
         "editingStatus": "InProgress",
         "testCaseId": "0c287425-7c9f-492c-9460-def6b51b3814",
-        "dataVariationFilePath": ".variations\\ReorderTestData_YousefHesham_Sheet1.json",
+        "dataVariationFilePath": ".variations\\ReorderTestData_YousefHesham_RuleCases.json",
         "testCaseType": "TestCase",
         "executionTemplateInvokeIsolated": false,
         "fileName": "CalculateReorder_RuleTest.xaml"

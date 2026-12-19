@@ -119,14 +119,14 @@
       </sap:WorkflowViewStateService.ViewState>
       <State x:Name="__ReferenceID3" DisplayName="Initialize" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_1">
         <State.Entry>
-          <Sequence DisplayName="Load Stock And Find Low Products" sap:VirtualizedContainerService.HintSize="649.6,1160.8" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <Sequence DisplayName="Load Stock And Find Low Products" sap:VirtualizedContainerService.HintSize="649.6,1225.6" sap2010:WorkflowViewState.IdRef="Sequence_5">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
             <ui:BuildDataTable DataTable="[dt_ReorderList]" DisplayName="Build ReorderList Table" sap:VirtualizedContainerService.HintSize="616,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;SKU&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Product&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Qty&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;ReorderLevel&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;UnitCost&quot; msdata:Caption=&quot;&quot; type=&quot;xs:decimal&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;OrderQty&quot; msdata:Caption=&quot;&quot; type=&quot;xs:int&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Cost&quot; msdata:Caption=&quot;&quot; type=&quot;xs:decimal&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Status&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
-            <TryCatch DisplayName="Try Read Stock File" sap:VirtualizedContainerService.HintSize="616,1008.8" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+            <TryCatch DisplayName="Try Read Stock File" sap:VirtualizedContainerService.HintSize="616,1073.6" sap2010:WorkflowViewState.IdRef="TryCatch_4">
               <TryCatch.Try>
                 <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="449.6,626.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
                   <sap:WorkflowViewStateService.ViewState>
@@ -231,13 +231,18 @@
                             </ui:InvokeWorkflowFile>
                             <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {list_LowProducts(int_ProductIndex)(&quot;SKU&quot;).ToString, list_LowProducts(int_ProductIndex)(&quot;Product&quot;).ToString, CInt(list_LowProducts(int_ProductIndex)(&quot;Qty&quot;)), CInt(list_LowProducts(int_ProductIndex)(&quot;ReorderLevel&quot;)), CDec(list_LowProducts(int_ProductIndex)(&quot;UnitCost&quot;)), int_OrderQty, dec_Cost, str_Status}]" DataTable="[dt_ReorderList]" DisplayName="Add Product To ReorderList" sap:VirtualizedContainerService.HintSize="616,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                             <ui:LogMessage DisplayName="Log Product Result" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&quot;{0} {1}: order {2}, cost {3:N2}, {4}&quot;, list_LowProducts(int_ProductIndex)(&quot;SKU&quot;), list_LowProducts(int_ProductIndex)(&quot;Product&quot;), int_OrderQty, dec_Cost, str_Status)]" />
-                            <Assign sap2010:Annotation.AnnotationText="Advances to the next low product. The &quot;Product handled&quot; transition (condition True) then always returns to Get Next Product, which decides whether to continue or finish." DisplayName="Move To Next Product" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign sap2010:Annotation.AnnotationText="Advances to the next low product. The &quot;Product handled&quot; transition (int_ProductIndex &gt; 0) then returns to Get Next Product, which decides whether to continue or finish." DisplayName="Move To Next Product" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="Assign_3">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="x:Int32">[int_ProductIndex]</OutArgument>
                               </Assign.To>
                               <Assign.Value>
                                 <InArgument x:TypeArguments="x:Int32">[int_ProductIndex + 1]</InArgument>
                               </Assign.Value>
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsAnnotationDocked">False</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
                             </Assign>
                           </Sequence>
                         </State.Entry>
@@ -249,7 +254,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <State.Transitions>
-                          <Transition DisplayName="Product handled" sap:VirtualizedContainerService.HintSize="448.8,490.4" sap2010:WorkflowViewState.IdRef="Transition_1">
+                          <Transition DisplayName="Product handled" sap:VirtualizedContainerService.HintSize="448.80000000000007,490.4" sap2010:WorkflowViewState.IdRef="Transition_1">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <av:PointCollection x:Key="ConnectorLocation">166.8,516 196.8,516 196.8,358 184.8,358</av:PointCollection>
@@ -260,7 +265,9 @@
                             <Transition.To>
                               <x:Reference>__ReferenceID0</x:Reference>
                             </Transition.To>
-                            <Transition.Condition>True</Transition.Condition>
+                            <Transition.Condition>
+                              <VisualBasicValue x:TypeArguments="x:Boolean" DisplayName="Visual basic value" ExpressionText="int_ProductIndex &gt; 0" />
+                            </Transition.Condition>
                           </Transition>
                         </State.Transitions>
                         <State.Variables>
@@ -281,11 +288,11 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <Transition.Condition>[int_ProductIndex &gt;= list_LowProducts.Count]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="End Run" sap:VirtualizedContainerService.HintSize="496,1104" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="End Run" sap:VirtualizedContainerService.HintSize="149.6,60" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
                         <State.Entry>
-                          <If Condition="[String.IsNullOrEmpty(str_ErrorMessage)]" DisplayName="Check Run Result" sap:VirtualizedContainerService.HintSize="451.2,990.4" sap2010:WorkflowViewState.IdRef="If_1">
+                          <If Condition="[String.IsNullOrEmpty(str_ErrorMessage)]" DisplayName="Check Run Result" sap:VirtualizedContainerService.HintSize="451.2,1317.6" sap2010:WorkflowViewState.IdRef="If_1">
                             <If.Then>
-                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,626.4" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,953.6" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -293,10 +300,10 @@
                                 </sap:WorkflowViewStateService.ViewState>
                                 <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Output Folder" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[Path.GetDirectoryName(str_OutputFilePath)]" />
                                 <ui:WriteRange DataTable="[dt_ReorderList]" DisplayName="Write ReorderList" sap:VirtualizedContainerService.HintSize="416,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" StartingCell="A1" WorkbookPath="[str_OutputFilePath]" />
-                                <ui:LogMessage DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&quot;{0} low products · Ordered total {1:N2} EGP · {2} need approval&quot;, dt_ReorderList.AsEnumerable().Count(), dt_ReorderList.AsEnumerable().Where(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(row) CDec(row(&quot;Cost&quot;))), dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;))]" />
-                                <If Condition="[dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;) + dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;) &lt;&gt; list_LowProducts.Count]" DisplayName="Check Status Counts Add Up" sap2010:WorkflowViewState.IdRef="If_2">
+                                <ui:LogMessage DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="416,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&quot;{0} low products · Ordered total {1:N2} EGP · {2} need approval&quot;, dt_ReorderList.AsEnumerable().Count(), dt_ReorderList.AsEnumerable().Where(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(row) CDec(row(&quot;Cost&quot;))), dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;))]" />
+                                <If Condition="[dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;) + dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;) &lt;&gt; list_LowProducts.Count]" DisplayName="Check Status Counts Add Up" sap:VirtualizedContainerService.HintSize="416,318.4" sap2010:WorkflowViewState.IdRef="If_2">
                                   <If.Then>
-                                    <ui:LogMessage DisplayName="Log Count Mismatch" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[String.Format(&quot;Status counts do not add up: {0} low products but {1} rows in ReorderList.&quot;, list_LowProducts.Count, dt_ReorderList.Rows.Count)]" />
+                                    <ui:LogMessage DisplayName="Log Count Mismatch" sap:VirtualizedContainerService.HintSize="334.4,142.4" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[String.Format(&quot;Status counts do not add up: {0} low products but {1} rows in ReorderList.&quot;, list_LowProducts.Count, dt_ReorderList.Rows.Count)]" />
                                   </If.Then>
                                 </If>
                               </Sequence>
