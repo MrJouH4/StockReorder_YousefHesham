@@ -88,7 +88,14 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CalculateReorder" sap:VirtualizedContainerService.HintSize="736,365.25666666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CalculateReorder" sap:VirtualizedContainerService.HintSize="717.6,273.25666666666666" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Decimal" Name="dec_ApprovalLimit">
+        <Variable.Default>
+          <VisualBasicValue x:TypeArguments="x:Decimal" ExpressionText="10000D" />
+        </Variable.Default>
+      </Variable>
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -118,7 +125,7 @@
               <OutArgument x:TypeArguments="x:String">[out_Status]</OutArgument>
             </ui:AssignOperation.To>
             <ui:AssignOperation.Value>
-              <InArgument x:TypeArguments="x:String">[If(out_Cost &gt; 10000D, "Needs approval", "Ordered")]</InArgument>
+              <InArgument x:TypeArguments="x:String">[If(out_Cost &gt; dec_ApprovalLimit, "Needs approval", "Ordered")]</InArgument>
             </ui:AssignOperation.Value>
           </ui:AssignOperation>
         </scg:List>

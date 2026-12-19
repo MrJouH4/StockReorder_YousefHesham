@@ -171,15 +171,6 @@
                   </ActivityAction>
                 </Catch>
               </TryCatch.Catches>
-              <TryCatch.Finally>
-                <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="449.6,24.8" sap2010:WorkflowViewState.IdRef="Sequence_8">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                </Sequence>
-              </TryCatch.Finally>
             </TryCatch>
           </Sequence>
         </State.Entry>
@@ -240,7 +231,7 @@
                             </ui:InvokeWorkflowFile>
                             <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() {list_LowProducts(int_ProductIndex)(&quot;SKU&quot;).ToString, list_LowProducts(int_ProductIndex)(&quot;Product&quot;).ToString, CInt(list_LowProducts(int_ProductIndex)(&quot;Qty&quot;)), CInt(list_LowProducts(int_ProductIndex)(&quot;ReorderLevel&quot;)), CDec(list_LowProducts(int_ProductIndex)(&quot;UnitCost&quot;)), int_OrderQty, dec_Cost, str_Status}]" DataTable="[dt_ReorderList]" DisplayName="Add Product To ReorderList" sap:VirtualizedContainerService.HintSize="616,220" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                             <ui:LogMessage DisplayName="Log Product Result" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[String.Format(&quot;{0} {1}: order {2}, cost {3:N2}, {4}&quot;, list_LowProducts(int_ProductIndex)(&quot;SKU&quot;), list_LowProducts(int_ProductIndex)(&quot;Product&quot;), int_OrderQty, dec_Cost, str_Status)]" />
-                            <Assign DisplayName="Move To Next Product" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign sap2010:Annotation.AnnotationText="Advances to the next low product. The &quot;Product handled&quot; transition (condition True) then always returns to Get Next Product, which decides whether to continue or finish." DisplayName="Move To Next Product" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="Assign_3">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="x:Int32">[int_ProductIndex]</OutArgument>
                               </Assign.To>
@@ -303,6 +294,11 @@
                                 <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Output Folder" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[Path.GetDirectoryName(str_OutputFilePath)]" />
                                 <ui:WriteRange DataTable="[dt_ReorderList]" DisplayName="Write ReorderList" sap:VirtualizedContainerService.HintSize="416,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" StartingCell="A1" WorkbookPath="[str_OutputFilePath]" />
                                 <ui:LogMessage DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&quot;{0} low products · Ordered total {1:N2} EGP · {2} need approval&quot;, dt_ReorderList.AsEnumerable().Count(), dt_ReorderList.AsEnumerable().Where(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(row) CDec(row(&quot;Cost&quot;))), dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;))]" />
+                                <If Condition="[dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;) + dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;) &lt;&gt; list_LowProducts.Count]" DisplayName="Check Status Counts Add Up" sap2010:WorkflowViewState.IdRef="If_2">
+                                  <If.Then>
+                                    <ui:LogMessage DisplayName="Log Count Mismatch" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Warn" Message="[String.Format(&quot;Status counts do not add up: {0} low products but {1} rows in ReorderList.&quot;, list_LowProducts.Count, dt_ReorderList.Rows.Count)]" />
+                                  </If.Then>
+                                </If>
                               </Sequence>
                             </If.Then>
                             <If.Else>
