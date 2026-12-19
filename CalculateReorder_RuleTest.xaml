@@ -94,23 +94,23 @@
       <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="CalculateReorder_RuleTest" sap:VirtualizedContainerService.HintSize="795.6,929.6000000000001" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="CalculateReorder_RuleTest" sap:VirtualizedContainerService.HintSize="711.6,1065.6" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="str_ActualStatus" />
       <Variable x:TypeArguments="x:Decimal" Name="dec_ActualCost" />
-      <Variable x:TypeArguments="x:Int32" Name="int_ActualOrderQty" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <Sequence DisplayName="... Given" sap:VirtualizedContainerService.HintSize="649.6,121.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <Sequence DisplayName="... Given" sap:VirtualizedContainerService.HintSize="649.6,257.6" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
+      <ui:LogMessage DisplayName="Log Test Inputs" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[String.Format(&quot;Given Qty={0}, ReorderLevel={1}, UnitCost={2}; expect Cost={3}, Status={4}&quot;, Qty, ReorderLevel, UnitCost, ExpectedCost, ExpectedStatus)]" />
     </Sequence>
     <Sequence DisplayName="... When" sap:VirtualizedContainerService.HintSize="649.6,259.2" sap2010:WorkflowViewState.IdRef="Sequence_3">
       <sap:WorkflowViewStateService.ViewState>
@@ -122,7 +122,7 @@
         <ui:InvokeWorkflowFile.Arguments>
           <OutArgument x:TypeArguments="x:String" x:Key="out_Status">[str_ActualStatus]</OutArgument>
           <OutArgument x:TypeArguments="x:Decimal" x:Key="out_Cost">[dec_ActualCost]</OutArgument>
-          <OutArgument x:TypeArguments="x:Int32" x:Key="out_OrderQty">[int_ActualOrderQty]</OutArgument>
+          <OutArgument x:TypeArguments="x:Int32" x:Key="out_OrderQty" />
           <InArgument x:TypeArguments="x:Decimal" x:Key="in_UnitCost">[CDec(UnitCost)]</InArgument>
           <InArgument x:TypeArguments="x:Int32" x:Key="in_ReorderLevel">[CInt(ReorderLevel)]</InArgument>
           <InArgument x:TypeArguments="x:Int32" x:Key="in_Qty">[CInt(Qty)]</InArgument>

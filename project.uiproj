@@ -1,6 +1,6 @@
 {
   "Name": "StockReorder_YousefHesham",
   "ProjectType": "Process",
-  "Description": "Blank Process",
+  "Description": "Low-stock reorder robot: finds products at or below their reorder level, calculates order quantity, cost and approval status, and writes ReorderList.xlsx.",
   "MainFile": "Main.xaml"
 }

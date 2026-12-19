@@ -94,9 +94,13 @@
       <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="1111.6000000000001,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="711.6,683.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -197,7 +201,7 @@
             </sap:WorkflowViewStateService.ViewState>
             <Transition.Condition>[String.IsNullOrEmpty(str_ErrorMessage)]</Transition.Condition>
             <Transition.To>
-              <State x:Name="__ReferenceID0" DisplayName="Get Next Product" sap:VirtualizedContainerService.HintSize="168.8,60" sap2010:WorkflowViewState.IdRef="State_2">
+              <State x:Name="__ReferenceID0" DisplayName="Get Next Product" sap:VirtualizedContainerService.HintSize="368,500.79999999999995" sap2010:WorkflowViewState.IdRef="State_2">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <av:Point x:Key="ShapeLocation">16,310</av:Point>
@@ -216,7 +220,7 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <Transition.Condition>[int_ProductIndex &lt; list_LowProducts.Count]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID2" DisplayName="Process Product" sap:VirtualizedContainerService.HintSize="152.8,60" sap2010:WorkflowViewState.IdRef="State_3">
+                      <State x:Name="__ReferenceID2" DisplayName="Process Product" sap:VirtualizedContainerService.HintSize="694.4,1159.2" sap2010:WorkflowViewState.IdRef="State_3">
                         <State.Entry>
                           <Sequence DisplayName="Handle One Product" sap:VirtualizedContainerService.HintSize="649.6,796" sap2010:WorkflowViewState.IdRef="Sequence_9">
                             <sap:WorkflowViewStateService.ViewState>
@@ -286,9 +290,9 @@
                     </sap:WorkflowViewStateService.ViewState>
                     <Transition.Condition>[int_ProductIndex &gt;= list_LowProducts.Count]</Transition.Condition>
                     <Transition.To>
-                      <State x:Name="__ReferenceID1" DisplayName="End Run" sap:VirtualizedContainerService.HintSize="496,366.4" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
+                      <State x:Name="__ReferenceID1" DisplayName="End Run" sap:VirtualizedContainerService.HintSize="496,1104" sap2010:WorkflowViewState.IdRef="State_4" IsFinal="True">
                         <State.Entry>
-                          <If Condition="[String.IsNullOrEmpty(str_ErrorMessage)]" DisplayName="Check Run Result" sap:VirtualizedContainerService.HintSize="451.2,990.4000000000001" sap2010:WorkflowViewState.IdRef="If_1">
+                          <If Condition="[String.IsNullOrEmpty(str_ErrorMessage)]" DisplayName="Check Run Result" sap:VirtualizedContainerService.HintSize="451.2,990.4" sap2010:WorkflowViewState.IdRef="If_1">
                             <If.Then>
                               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,626.4" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                 <sap:WorkflowViewStateService.ViewState>
@@ -296,7 +300,7 @@
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Output Folder" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="Data/Output" />
+                                <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Output Folder" sap:VirtualizedContainerService.HintSize="416,122.4" sap2010:WorkflowViewState.IdRef="CreateDirectory_1" Path="[Path.GetDirectoryName(str_OutputFilePath)]" />
                                 <ui:WriteRange DataTable="[dt_ReorderList]" DisplayName="Write ReorderList" sap:VirtualizedContainerService.HintSize="416,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="ReorderList" StartingCell="A1" WorkbookPath="[str_OutputFilePath]" />
                                 <ui:LogMessage DisplayName="Log Run Summary" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[String.Format(&quot;{0} low products · Ordered total {1:N2} EGP · {2} need approval&quot;, dt_ReorderList.AsEnumerable().Count(), dt_ReorderList.AsEnumerable().Where(Function(row) row(&quot;Status&quot;).ToString = &quot;Ordered&quot;).Sum(Function(row) CDec(row(&quot;Cost&quot;))), dt_ReorderList.AsEnumerable().Count(Function(row) row(&quot;Status&quot;).ToString = &quot;Needs approval&quot;))]" />
                               </Sequence>

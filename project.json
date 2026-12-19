@@ -1,7 +1,7 @@
 {
   "name": "StockReorder_YousefHesham",
   "projectId": "f63239b5-4856-4273-9a05-7c5a4b6ba9ae",
-  "description": "Blank Process",
+  "description": "Low-stock reorder robot: finds products at or below their reorder level, calculates order quantity, cost and approval status, and writes ReorderList.xlsx.",
   "main": "Main.xaml",
   "dependencies": {
     "UiPath.Excel.Activities": "[3.8.1]",
